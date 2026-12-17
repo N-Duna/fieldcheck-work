@@ -1,0 +1,10 @@
+# Append these jobs to the complete GitLab template. Requires GitLab 17.10+.
+# Enable Pages and set PUBLISH_DOCS=true only when you intend to publish.
+publish-docs:
+  stage: deliver
+  script:
+    - uv run --locked python scripts/check_project.py
+  pages:
+    publish: api-docs
+  rules:
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $PUBLISH_DOCS == "true"'

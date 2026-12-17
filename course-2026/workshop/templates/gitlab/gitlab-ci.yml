@@ -1,0 +1,38 @@
+# Copy to .gitlab-ci.yml at the root of YOUR workshop project.
+# Requires a runner that can execute this container image.
+default:
+  image: ghcr.io/astral-sh/uv:0.13.7-python3.12-trixie-slim
+variables:
+  UV_LINK_MODE: copy
+workflow:
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_COMMIT_BRANCH && $CI_OPEN_MERGE_REQUESTS && $CI_PIPELINE_SOURCE == "push"'
+      when: never
+    - if: '$CI_COMMIT_BRANCH'
+    - if: '$CI_COMMIT_TAG'
+stages: [check, deliver]
+checks:
+  stage: check
+  script:
+    - uv run --locked python scripts/check_project.py
+  artifacts:
+    when: always
+    paths: [reports/, api-docs/, dist/]
+    reports:
+      junit: reports/tests.xml
+      coverage_report:
+        coverage_format: cobertura
+        path: reports/coverage.xml
+    expire_in: 1 week
+delivery:
+  stage: deliver
+  script:
+    - uv run --locked python scripts/check_project.py --deliver
+  artifacts:
+    paths: [dist/, reports/wheel.json, api-docs/]
+    expire_in: 1 week
+  rules:
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+      when: manual
+      allow_failure: false

@@ -1,0 +1,36 @@
+{
+  "python": "3.12.13",
+  "groups": 50,
+  "rows": 4500,
+  "expected_mean_seconds": 90.0,
+  "both_results_match_expected": true,
+  "before": {
+    "csv_reads": 50,
+    "load_jobs_own_seconds": 0.035190912000000005,
+    "load_jobs_cumulative_seconds": 0.241546004,
+    "profile_total_seconds": 0.24729570800000003,
+    "unprofiled_best_seconds": 0.11276945797726512,
+    "unprofiled_median_seconds": 0.11438470892608166,
+    "unprofiled_repeats_seconds": [
+      0.114826750010252,
+      0.11276945797726512,
+      0.11438470892608166
+    ]
+  },
+  "after": {
+    "csv_reads": 1,
+    "load_jobs_own_seconds": 0.000710986,
+    "load_jobs_cumulative_seconds": 0.004900917,
+    "profile_total_seconds": 0.007806166,
+    "unprofiled_best_seconds": 0.0052073749247938395,
+    "unprofiled_median_seconds": 0.005211833864450455,
+    "unprofiled_repeats_seconds": [
+      0.005360333016142249,
+      0.0052073749247938395,
+      0.005211833864450455
+    ]
+  },
+  "timing_method": "Best of three unprofiled timeit runs; one call per run; setup excluded.",
+  "recorded_on": "2026-11-20",
+  "environment": "Local macOS teaching demonstration; no claim of portable timings."
+}

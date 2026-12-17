@@ -1,0 +1,33 @@
+# Teaching template: inactive until copied and PUBLISH_DOCS is enabled.
+name: documentation
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  docs:
+    if: vars.PUBLISH_DOCS == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9
+        with:
+          version: "0.13.7"
+          python-version: "3.12"
+      - run: uv run --locked python scripts/check_project.py
+      # Versioned examples from GitHub's Pages guide; review/pin before deployment.
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: api-docs
+      - uses: actions/deploy-pages@v4
+        id: deployment

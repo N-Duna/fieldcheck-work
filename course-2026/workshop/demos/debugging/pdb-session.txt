@@ -1,0 +1,20 @@
+Recorded on Python 3.12.13, 2026-11-20.
+Command: python runtime_bug.py --debug
+Absolute paths shortened to filenames; commands and results retained.
+
+> runtime_bug.py(11)minutes_report()
+-> mean_s = mean_seconds(seconds)
+(Pdb) p seconds
+[60, 90, 120]
+(Pdb) n
+> runtime_bug.py(12)minutes_report()
+-> mean_min = mean_s / 100
+(Pdb) p mean_s
+90.0
+(Pdb) n
+> runtime_bug.py(13)minutes_report()
+-> return f"Mean runtime: {mean_min:g} min"
+(Pdb) p mean_min
+0.9
+(Pdb) c
+Mean runtime: 0.9 min
