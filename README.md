@@ -26,3 +26,5 @@ documentation, automation, and delivery. Their scaffolds are in the course
 materials; they are not part of this starting script.
 
 All data are synthetic. Do not publish this teaching project.
+
+This is an addition to the readme
