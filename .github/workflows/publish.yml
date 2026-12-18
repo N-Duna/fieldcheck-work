@@ -26,7 +26,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Build documentation
-        run: uv run --locked pdoc fieldcheck -o api-docs
+        run: uv run --locked scripts/build_docs.py fieldcheck -o api-docs
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
