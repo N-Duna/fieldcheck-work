@@ -8,9 +8,9 @@ jobs:
   steps:
    - uses: actions/checkout@v7.0.1
    - uses: astral-sh/setup-uv@v9.0.0
-      with:
+     with:
       version: "0.13.7"
       python-version: "3.12"
-   - run: >
+   - run: >-
       uv run --locked python
       scripts/check_project.py
